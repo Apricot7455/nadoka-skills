@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Where are the parts, and how are they joined? | Plan for adjacency, section for levels, axonometric for assembly, exploded view for layers. Keep object identity and orientation consistent across views. | Show the main view at readable scale with a local detail switch or a second accessible view. |
 | How large is the difference, and does it affect my choice? | Shared axes, small multiples or aligned attributes. Show the denominator, range, period, input coverage and where uncertainty matters. | Keep comparables together, label units directly and keep unknowns visible. |
-| How does the work unfold? | Show the main path first. Use lanes for ownership, forks for consequential exceptions and storyboards for context or changes in state. | Keep order and ownership legible through reflow or intentional local panning. |
+| How does the work unfold? | Show the main path first. Use lanes for ownership, forks for consequential exceptions and storyboards for context or changes in state. | Keep the main path, owners and exception readable with vertical scrolling alone. |
 | What does this product change in someone's day? | Start from one credible task. Carry the same entity through need, interaction and outcome. Add evidence and constraints where they affect the story. | Show the focal moment early and let a user expand supporting details. |
 | What is still undecided? | Use a selective sketch with an outline, an emphasized gesture and a few evidence-linked details. Mark alternative assumptions and measurements. | Keep strokes readable and give annotations space to wrap. |
 
