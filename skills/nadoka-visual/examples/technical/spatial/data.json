@@ -1,0 +1,7 @@
+{
+  "parts": [
+    {"id":"intake","label":"Intake","x":18,"y":34,"w":42,"d":65,"h":20,"note":"Collects water at the upper edge."},
+    {"id":"filter","label":"Filter","x":70,"y":34,"w":48,"d":65,"h":34,"note":"A raised bed slows and filters the flow."},
+    {"id":"reserve","label":"Reserve","x":128,"y":34,"w":58,"d":65,"h":12,"note":"Stores filtered water for the next dry period."}
+  ]
+}

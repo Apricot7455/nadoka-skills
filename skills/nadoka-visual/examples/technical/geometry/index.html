@@ -1,0 +1,60 @@
+<main>
+  <h1>Turn the timber shelter</h1>
+  <p>A small mesh projected into an SVG view.</p>
+  <div id="mesh"></div>
+  <div class="controls">
+    <label for="turn">Rotate <input id="turn" type="range" min="-180" max="180" value="32"></label>
+    <label for="zoom">Zoom <input id="zoom" type="range" min="60" max="140" value="100"></label>
+    <button id="roof" aria-pressed="false">Highlight roof</button>
+    <button id="reset">Reset view</button>
+  </div>
+  <p id="reading" role="status"></p>
+</main>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef2ef;color:#17302d;font:16px system-ui}
+  main{padding:clamp(14px,4vw,28px)}
+  h1{margin:0;font:600 clamp(23px,6vw,36px) Georgia,serif}
+  p{margin:8px 0 14px}
+  svg{display:block;width:min(100%,410px);margin:auto}
+  .controls{display:flex;flex-wrap:wrap;gap:8px}
+  label{flex:1 1 120px;display:grid;align-items:center;min-width:0}
+  input{width:100%;min-height:36px;margin:0;accent-color:#365849}
+  button{min-height:44px;color:#17302d;background:#fafdf9;border:1px solid #688175;border-radius:7px;font:inherit;padding:6px 10px}
+  button[aria-pressed=true]{background:#73461e;color:white}
+  :focus-visible{outline:2px solid #773918;outline-offset:2px}
+</style>
+<script>
+  const tones = ['#b8cebc', '#799c8b', '#456e64'];
+  let rotation = 32, zoom = 100, roof = false;
+  function project([x,y,z]) {
+    const angle = rotation * Math.PI / 180;
+    const sideways = x * Math.cos(angle) + z * Math.sin(angle);
+    const depth = -x * Math.sin(angle) + z * Math.cos(angle);
+    const scale = (32 * zoom / 100) * (1 + depth * .07);
+    const cameraDepth = depth * .91 + y * .41;
+    return { x:150 + sideways * scale, y:107 + (depth * .41 - y * .91) * scale, depth:cameraDepth };
+  }
+  function render() {
+    const points = (ui.data.vertices || []).map(project);
+    const surfaces = (ui.data.faces || []).map(face => {
+      const vertices = face.vertices.map(index => points[index]);
+      return { ...face, vertices, depth: vertices.reduce((sum,p) => sum+p.depth,0) / vertices.length };
+    }).sort((a,b) => a.depth-b.depth);
+    const polygons = surfaces.map(face => {
+      const active = roof && face.id.startsWith('roof');
+      return '<polygon points="' + face.vertices.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ') + '" fill="' +
+        (active ? '#b67032' : tones[face.tone] || tones[0]) + '" stroke="#243b33" stroke-width="1.4"/>';
+    }).join('');
+    ui.html('mesh', '<svg viewBox="0 0 300 190" role="img" aria-label="Three-dimensional shelter projection">'
+      + '<ellipse cx="150" cy="153" rx="91" ry="21" fill="#dbe4dd"/>' + polygons + '</svg>');
+    ui.attr('roof', 'aria-pressed', String(roof));
+    ui.text('reading', 'Angle ' + rotation + '° · Zoom ' + zoom + '%' + (roof ? ' · Roof selected' : ''));
+  }
+  ui.on('turn','input', event => { rotation = Number(event.value); render(); });
+  ui.on('zoom','input', event => { zoom = Number(event.value); render(); });
+  ui.on('roof','click', () => { roof = !roof; render(); });
+  ui.on('reset','click', () => { rotation = 32; zoom = 100; roof = false; ui.value('turn',rotation); ui.value('zoom',zoom); render(); });
+  ui.on('$runtime','state',render);
+  render();
+</script>

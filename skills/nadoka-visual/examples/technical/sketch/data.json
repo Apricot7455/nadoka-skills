@@ -1,0 +1,9 @@
+{
+  "strokes": [
+    {"id":"fold","d":"M31 94 Q91 72 143 50 L231 93 Q162 112 93 137 Z","tone":"ink"},
+    {"id":"crease","d":"M143 50 Q140 79 93 137 M31 94 Q94 113 93 137","tone":"ink"},
+    {"id":"shadow","d":"M92 142 Q166 116 233 100","tone":"muted"},
+    {"id":"leader","d":"M143 49 Q156 29 179 29","tone":"accent"}
+  ],
+  "annotations":[{"id":"hinge","x":181,"y":32,"text":"Fold here"}]
+}

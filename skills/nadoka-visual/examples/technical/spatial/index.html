@@ -1,0 +1,56 @@
+<main>
+  <h1>A rain garden in section</h1>
+  <p>Follow water through three connected chambers.</p>
+  <div class="views">
+    <figure><figcaption>Plan</figcaption><div id="plan"></div></figure>
+    <figure><figcaption>Volume</figcaption><div id="volume"></div></figure>
+  </div>
+  <div class="controls" aria-label="Select chamber"><button id="intake">Intake</button><button id="filter">Filter</button><button id="reserve">Reserve</button></div>
+  <p id="note" role="status"></p>
+</main>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f2f5ec;color:#22352b;font:16px system-ui}
+  main{padding:clamp(14px,4vw,28px)}
+  h1{margin:0;font:600 clamp(23px,6vw,36px) Georgia,serif}
+  p{margin:8px 0 14px}
+  .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  figure{margin:0;padding:8px;border:1px solid #a9b7a4;border-radius:8px;background:#fbfdf6}
+  figcaption{font-weight:650}
+  svg{display:block;width:100%;height:auto}
+  .piece{stroke:#375142;stroke-width:2;fill:#bdcdb7}
+  .side{fill:#849d8b}
+  .selected{stroke:#653519;stroke-width:3;fill:#f3bd83}
+  .controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  button{min-height:44px;padding:4px 10px;font:inherit;border:1px solid #627668;border-radius:7px;background:#fff;color:inherit}
+  button[aria-pressed=true]{background:#294f3c;color:white}
+  button:focus-visible{outline:2px solid #773918;outline-offset:2px}
+</style>
+<script>
+  const ids = ['intake', 'filter', 'reserve'];
+  let selected = 'filter';
+  const point = (x, y, z) => [24 + x * .78 + y * .35, 33 + x * .16 + y * .46 - z];
+  const polygon = (points, className) => '<polygon class="' + className + '" points="' + points.map(p => p.join(',')).join(' ') + '"/>';
+  function render() {
+    const parts = (ui.data.parts || []).filter(p => ids.includes(p.id));
+    const plan = parts.map(p => polygon([[p.x,p.y],[p.x+p.w,p.y],[p.x+p.w,p.y+p.d],[p.x,p.y+p.d]],
+      p.id === selected ? 'piece selected' : 'piece'));
+    const volume = [...parts].sort((a,b) => a.x-b.x).map(p => {
+      const corners = [[p.x,p.y],[p.x+p.w,p.y],[p.x+p.w,p.y+p.d],[p.x,p.y+p.d]];
+      const floor = corners.map(([x,y]) => point(x,y,0));
+      const top = corners.map(([x,y]) => point(x,y,p.h));
+      const active = p.id === selected ? ' selected' : '';
+      return polygon([floor[3],floor[2],top[2],top[3]], 'piece side' + active)
+        + polygon([floor[2],floor[1],top[1],top[2]], 'piece side' + active)
+        + polygon(top, 'piece' + active);
+    });
+    ui.html('plan', '<svg viewBox="0 0 206 135" role="img" aria-label="Plan of three chambers">' + plan.join('') + '</svg>');
+    ui.html('volume', '<svg viewBox="0 0 206 135" role="img" aria-label="Axonometric view of three chambers">' + volume.join('') + '</svg>');
+    for (const id of ids) ui.attr(id, 'aria-pressed', String(id === selected));
+    const part = parts.find(p => p.id === selected);
+    ui.text('note', part ? part.label + ' · ' + part.note : 'No chamber selected.');
+  }
+  for (const id of ids) ui.on(id, 'click', () => { selected = id; render(); });
+  ui.on('$runtime', 'state', render);
+  render();
+</script>

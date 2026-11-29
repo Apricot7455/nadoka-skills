@@ -1,0 +1,12 @@
+# nadoka. Agent Skills
+
+Agent Skills for working in [nadoka.](https://nadoka.app) through an authorized MCP connection. The skills work independently or together.
+
+- [nadoka-core](skills/nadoka-core/SKILL.md) covers discovery, saved Spaces, files, collaboration and verified updates.
+- [nadoka-visual](skills/nadoka-visual/SKILL.md) covers choice of visual form, composition, editable representations and authored interactions.
+- [Reference library](skills/nadoka-visual/examples/INDEX.md) links to original work and explains reusable ideas.
+- [Technical examples](skills/nadoka-visual/examples/technical/README.md) contain runnable Custom UI authorship examples.
+
+Copy the desired skill folder, with its supporting files, into the target client's Agent Skills directory. In Codex, use a workspace-local `.agents/skills/` directory to try the package in one workspace. The installed folder name must match its `SKILL.md` name. Start a fresh session and use a normal task involving an authorized test Space. MCP access is configured separately in the client.
+
+Use the tools and schemas advertised by your connection. The authored UI examples use synthetic data and the nadoka. Custom UI runtime. External visual references remain at their original sources.

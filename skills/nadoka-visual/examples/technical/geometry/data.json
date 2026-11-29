@@ -1,0 +1,12 @@
+{
+  "vertices":[[-1,-0.6,-1],[1,-0.6,-1],[1,-0.6,1],[-1,-0.6,1],[-1,0.6,-1],[1,0.6,-1],[1,0.6,1],[-1,0.6,1],[-1,1.25,0],[1,1.25,0]],
+  "faces":[
+    {"id":"north","vertices":[0,1,5,4],"tone":0},
+    {"id":"east","vertices":[1,2,6,9,5],"tone":1},
+    {"id":"south","vertices":[2,3,7,6],"tone":0},
+    {"id":"west","vertices":[3,0,4,8,7],"tone":1},
+    {"id":"roof-back","vertices":[4,5,9,8],"tone":2},
+    {"id":"roof-front","vertices":[8,9,6,7],"tone":2},
+    {"id":"base","vertices":[3,2,1,0],"tone":1}
+  ]
+}

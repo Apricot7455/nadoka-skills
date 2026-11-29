@@ -1,0 +1,37 @@
+<main>
+  <h1>Folded shade study</h1>
+  <p>One sheet, one working fold.</p>
+  <figure>
+    <div id="marks"></div>
+    <figcaption>Concept sketch · dimensions open</figcaption>
+  </figure>
+  <p id="notes" role="status"></p>
+</main>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fcf4e5;color:#332f26;font:16px system-ui}
+  main{padding:clamp(14px,4vw,28px)}
+  h1{margin:0;font:600 clamp(23px,6vw,36px) Georgia,serif}
+  p{margin:8px 0 14px}
+  figure{margin:0}
+  svg{display:block;width:min(100%,440px);margin:auto}
+  figcaption{color:#625238}
+  .ink,.muted,.accent{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.1}.ink{stroke:#373428}.muted{stroke:#806745;stroke-dasharray:3 4}.accent{stroke:#a74c26}
+  .annotation{fill:#693e2a;font:13px system-ui}
+</style>
+<script>
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  function render() {
+    const strokes = (ui.data.strokes || []).slice(0,40);
+    const annotations = (ui.data.annotations || []).slice(0,12);
+    const paths = strokes.map(stroke => '<path id="' + escape(stroke.id) + '" class="'
+      + (['ink','muted','accent'].includes(stroke.tone) ? stroke.tone : 'ink') + '" d="' + escape(stroke.d) + '"/>');
+    const notes = annotations.map(note => '<text id="' + escape(note.id) + '" class="annotation" x="' + Number(note.x)
+      + '" y="' + Number(note.y) + '">' + escape(note.text) + '</text>');
+    ui.html('marks', '<svg viewBox="0 0 270 165" role="img" aria-label="Sketch of a folded shade">'
+      + '<path d="M21 143H248 M28 151H236" fill="none" stroke="#ddc7a7"/>' + paths.concat(notes).join('') + '</svg>');
+    ui.text('notes', annotations.map(note => note.text).join(' · '));
+  }
+  ui.on('$runtime','state',render);
+  render();
+</script>
