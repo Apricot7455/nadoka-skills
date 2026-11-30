@@ -1,4 +1,4 @@
-# Build a visual explanation, not a decorated summary
+# Build a visual explanation
 
 Use this reference for project portraits and expressive authored Spaces. Preserve the current user request over these defaults. Choose the form from the actual subject: there is no required paper, mascot, palette, typeface, block count or fixed page anatomy.
 
@@ -14,7 +14,7 @@ Extract concrete entities, their useful attributes, the relationships between th
 
 Give the first view an expressive center whose shape helps explain the subject. This may be an object scene, a meaningful comparison, a process, an annotated interface or a chart. It need not be an illustration. Show something specific enough to belong to this context: a different fixing mechanism, a missing URL, a shared time window, a changed requirement. A generic cabin or bot can set the mood, but should not stand in for explaining the project's distinct idea.
 
-Follow one understandable example from an initial need to an outcome or next decision. Reuse the same object names, colors and relevant attributes across steps so the reader does not have to reconstruct identity. A product in a comparison and in the later conversation should remain visibly the same product. Preserve uncertainty when the outcome is conditional; do not draw a completed sale when there is only a recommendation.
+When the relationship is a sequence, follow an understandable example from initial need to outcome or next decision. For the first frame of a [Product Portrait](product-portrait.md), give the product artifact visual priority and use the sequence when it helps demonstrate the product. Reuse object names, colors and relevant attributes so the reader can recognize the same product across views. Preserve uncertainty when the outcome is conditional.
 
 Make every connection say something. A line may mean sequence, dependency, handoff, membership or evidence; clarify ambiguous direction with a concise nearby label. Do not imply causality by connecting two unrelated events. Show the exception where it changes the decision. Time and magnitude diagrams need truthful proportions, consistent scales, units and explicit unknowns.
 
@@ -22,7 +22,7 @@ Make every connection say something. A line may mean sequence, dependency, hando
 
 Choose typography, palette, density, geometry and depth for the project. Material may be warm, precise, playful, technical or editorial. Paper is allowed but not mandatory, and a mascot requires a reason. The nadoka. shell keeps its own visual language. Do not recolor the shell, suppress card controls or add a new handle/drag model to make the artwork look seamless.
 
-Use color to carry stable roles, with text/shape redundancy. Use material or spatial depth only when it distinguishes objects, layers or paths. Avoid competing focal surfaces, identical text cards recolored, decorative statistics and icons on every sentence. A coherent composition can use several kinds of representation; coherence comes from shared entities, rhythm and relationships rather than uniform containers.
+Use color to carry stable roles. [Visual states](visual-status.md) also need distinct shapes, positions and labels. Use material or spatial depth when it distinguishes objects, layers or paths. Avoid competing focal surfaces, identical text cards recolored, decorative statistics and icons on every sentence. A coherent composition can use several kinds of representation. Shared entities, rhythm and relationships hold the composition together.
 
 Give labels enough room near the thing they explain. Prefer clear shapes and a short direct caption to a long legend or paragraph. Keep the focal view readable before details, and make the quieter supporting layers worth opening. Remove a redundant section before compressing every type size. When information is insufficient, show the gap instead of inventing a balanced-looking dashboard.
 
@@ -48,4 +48,4 @@ For comparisons, reserve separate areas for the plot, scale ticks and direct val
 
 After the receipt and fresh read, inspect real desktop/mobile renders. Ask: can the reader identify the objects, understand their differences, follow the connection and locate the next decision? Does the scene explain more than its headline? Are measured results distinguished from plans and unknowns? Is the visual character specific without becoming decoration?
 
-Use exposed diagnostics for actual defects, then inspect pixels. No warnings is not proof of good visual explanation, accessibility or working interaction. Test any promised action and persistence separately when tools allow it. Make targeted corrections within the agreed scope; do not repeatedly regenerate the whole Space or call a polished coordinator-assisted example proof of zero-intervention autonomy. Keep quality judgments qualitative unless comprehension, time or other outcomes were actually measured.
+Use exposed diagnostics for actual defects, then inspect pixels. No warnings is not proof of good visual explanation, accessibility or working interaction. Test any promised action and persistence separately when tools allow it. Make targeted corrections within the request. Report the observed visual and interaction outcomes.
