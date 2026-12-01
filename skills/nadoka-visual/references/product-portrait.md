@@ -12,6 +12,15 @@ Choose material, light, perspective, type and density to distinguish the main ev
 
 The references below offer individual techniques. Use the ones that serve the product's own evidence. Consult a [built-in example](examples.md) for a specific implementation question once the visual approach is clear.
 
+### Compare two first frames
+
+For a complex portrait, try two quick framings of the same verified action. Suppose an agent moves the “Draft” card into “Review” on a shared board. Use the same card and the same recorded before and after positions in both studies.
+
+- **Aligned views.** Show before and after at the same scale, with a neighbouring card in both frames as a fixed landmark. Attach the agent's attribution to the moved card in the after view. On a phone, stack the views in reading order.
+- **Detail view.** Show the moved card in “Review,” with a faint outline at its previous position and a short path between the two. Attach the agent's attribution to the moved card. Leave a neighbouring card in the crop if continuity matters to the story.
+
+Cover the headline and explanatory copy, then check whether the viewer can point to the moved card, its destination and the agent's contribution. Use the aligned views when unchanged context carries the claim and the detail view when the action needs more space. Label reconstructed scenes and use attribution supported by the evidence.
+
 ## Apple-style references
 
 These examples use different visual strategies. Study the reasoning behind the frame and adapt it to the subject. If the client supports image viewing, open the linked frame. The written observations also work with a text-only client. The image links are for reference. The package does not redistribute the images or grant rights to republish them.

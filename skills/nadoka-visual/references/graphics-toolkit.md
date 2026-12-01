@@ -38,6 +38,32 @@ ui.attr("panel-outline", "d", g.toPaths(panel)[0].d);
 
 Use `getStroke()` output as a closed polygon while retaining its input points. For changing paths, D3 Shape can emit a bounded `d` from named anchor points. Use the current definition for runtime budgets. For a long SVG attribute, round coordinates to a precision appropriate for the view or draw independent groups while keeping closed fills intact. Inspect the frame after changing precision or splitting paths.
 
+### Fit a Rough.js hatch through the SVG attribute limit
+
+Declare `roughjs` in `toolkit.dependencies`. Give the hatch and outline separate paths so each `ui.attr()` update has its own 4,096-character budget. This example rounds the generated path coordinates to 0.1 SVG unit without changing the editable points or the seed.
+
+```html
+<svg viewBox="0 0 152 98" role="img" aria-label="Hatched polygon study">
+  <path id="surface-hatch" fill="none" stroke="#ad6849" stroke-width="1"/>
+  <path id="surface-outline" fill="none" stroke="#34352b" stroke-width="1.25"/>
+</svg>
+```
+
+```js
+const generator = nadokaGraphics.roughjs.generator();
+const points = [[10, 64], [30, 12], [113, 18], [140, 50], [100, 86], [23, 82]];
+const shape = generator.polygon(points, {
+  seed: 73, roughness: 0.8, fill: "#ad6849", fillStyle: "hachure", hachureGap: 4,
+});
+const [hatch, outline] = generator.toPaths(shape);
+const compact = d => d.replace(/-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/gi,
+  token => String(Number(Number(token).toFixed(1))));
+ui.attr("surface-hatch", "d", compact(hatch.d));
+ui.attr("surface-outline", "d", compact(outline.d));
+```
+
+With the built-in Rough.js 4.6.6, the sample hatch goes from 8,106 to 2,353 characters. Check each compact path's length and inspect the hatch at the intended display sizes. If a layer remains too long, lower the hatch density or split independent strokes at subpath boundaries. Keep closed fills intact.
+
 ## Compute ELK layout
 
 Use the ordinary Diagram block if its existing layout fits the task. For authored diagrams that benefit from grouping, orthogonal routes or stable local changes, read `get_graphics_toolkit({id:"elk"})` for the input example. Send `prepare_graphics({operation:"layout",algorithm:"layered",direction:"right",graph})` with graph version 1. Use stable IDs for the nodes, edges, groups and ports. `direction:"down"` is also available.
