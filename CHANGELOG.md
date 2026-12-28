@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Data now covers reconciling money, weighted rates, funnel stages, cohort eligibility and readable comparisons. A supported MCP connection can return a focused section with its shared checks in one call.
 - Core now checks the primary app operation and its expected outcome, including reopening changed data in the isolated preview.
 - Visual adds on-demand references for reviewing a real interface and checking quantitative graphics. Both support servers that predate app diagnostics.
 
