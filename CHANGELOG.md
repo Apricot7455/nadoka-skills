@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Core now checks the primary app operation and its expected outcome, including reopening changed data in the isolated preview.
+- Visual adds on-demand references for reviewing a real interface and checking quantitative graphics. Both support servers that predate app diagnostics.
+
 ## 0.2.0-rc.1
 
 - Matched Core instructions to inline Custom UI authoring, draft PNG previews, exact Toolkit pins and the legacy file workflow.

@@ -2,6 +2,10 @@
 
 Begin with the viewing task and inspect `get_block_definition` for `custom_ui` and the runtime on this connection. Basic geometry or a diagram can live in ordinary blocks. If an interactive connection is unavailable, publish an accessible plan, a set of annotated views or a static image appropriate to the request.
 
+## Choose the authoring path
+
+When the connection offers `web-bundle-v1`, use local HTML, CSS and JavaScript or the dependencies it explicitly allows. Read existing source and data first. Use `prepare_frontend` to iterate and `preview_app` for the [final review](app-review.md) where advertised. A projected DOM may lack browser methods, so test actual actions. Use the platform bridge for authorised state, respect the sandbox and omit unchanged data on a code-only update. The notes below also cover classic QuickJS authoring.
+
 ## Choose the spatial representation
 
 - For a fixed axonometric drawing, use one projection and retain alignment between model and plan. Use the same object ID for selection and callouts. Separate layers by relative placement, shape and labels. Use scale only when units and dimensions are known.

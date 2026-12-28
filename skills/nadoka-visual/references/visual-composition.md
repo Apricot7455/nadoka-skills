@@ -2,6 +2,8 @@
 
 Use this reference for project portraits and expressive authored Spaces. Preserve the current user request over these defaults. Choose the form from the actual subject: there is no required paper, mascot, palette, typeface, block count or fixed page anatomy.
 
+For an interactive product, use [app review](app-review.md). For a quantitative comparison, choose the visual encoding with [data graphics](data-graphics.md). Keep a distinctive choice when it belongs to the subject. Check whether each element still earns its place on the small screen.
+
 ## Find what deserves to be seen
 
 Read relevant context available to this agent: the user's brief, the selected Space and its source files, authorized chats/documents, repositories or supplied visual references. Do not claim access to sources the connection cannot read. Prefer the few facts that explain the project's purpose, value, mechanism and current question over a chronological dump. These are questions to answer where evidence exists, not mandatory sections.
